@@ -1,0 +1,28 @@
+[project]
+name = "neverending"
+version = "0.1.0"
+description = "Model-agnostic AI Game Master for Discord roleplay"
+requires-python = ">=3.11"
+dependencies = [
+    "discord.py>=2.4",
+    "litellm>=1.60",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+neverending = "neverending.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
